@@ -1,32 +1,32 @@
 {
  "year": 2027,
- "checked": "2026-11-29T18:37:29+00:00",
- "updated": "2026-11-29T18:37:29+00:00",
+ "checked": "2026-12-06T18:37:43+00:00",
+ "updated": "2026-12-06T18:37:43+00:00",
  "ok": true,
  "errors": [],
- "events": 274,
+ "events": 294,
  "counts": {
-  "AS": 156,
+  "AS": 157,
   "SW": 40,
   "7E": 20,
-  "7A": 0,
+  "7A": 1,
   "8E": 12,
   "8A": 0,
   "9E": 13,
-  "9A": 0,
+  "9A": 1,
   "10E": 31,
   "10A": 0,
-  "11E": 22,
-  "11A": 1,
+  "11E": 23,
+  "11A": 10,
   "12E": 28,
-  "12A": 3
+  "12A": 10
  },
  "feeds": [
   {
    "file": "feeds/interruptions.ics",
    "name": "Whole-school interruptions",
    "desc": "No-class days, term dates, and whole-school Masses, assemblies and services.",
-   "count": 57
+   "count": 58
   },
   {
    "file": "feeds/no-classes.ics",
@@ -38,7 +38,7 @@
    "file": "feeds/year-7.ics",
    "name": "Year 7: everything",
    "desc": "Year 7 events and assessments, plus no-class days and term dates.",
-   "count": 60
+   "count": 61
   },
   {
    "file": "feeds/year-8.ics",
@@ -50,7 +50,7 @@
    "file": "feeds/year-9.ics",
    "name": "Year 9: everything",
    "desc": "Year 9 events and assessments, plus no-class days and term dates.",
-   "count": 53
+   "count": 54
   },
   {
    "file": "feeds/year-10.ics",
@@ -62,19 +62,19 @@
    "file": "feeds/year-11.ics",
    "name": "Year 11: everything",
    "desc": "Year 11 events and assessments, plus no-class days and term dates.",
-   "count": 62
+   "count": 72
   },
   {
    "file": "feeds/year-12.ics",
    "name": "Year 12: everything",
    "desc": "Year 12 events and assessments, plus no-class days and term dates.",
-   "count": 70
+   "count": 77
   },
   {
    "file": "feeds/all-assessments.ics",
    "name": "All assessments, Years 7–12",
    "desc": "Every assessment from the six year-group assessment calendars.",
-   "count": 4
+   "count": 22
   },
   {
    "file": "feeds/dept-arts.ics",
@@ -86,7 +86,7 @@
    "file": "feeds/dept-english.ics",
    "name": "English: all years",
    "desc": "English events and assessments across all years, plus no-class days and term dates.",
-   "count": 41
+   "count": 48
   },
   {
    "file": "feeds/dept-maths.ics",
@@ -98,7 +98,7 @@
    "file": "feeds/dept-science.ics",
    "name": "Science: all years",
    "desc": "Science events and assessments across all years, plus no-class days and term dates.",
-   "count": 50
+   "count": 57
   },
   {
    "file": "feeds/dept-humanities.ics",
@@ -110,7 +110,7 @@
    "file": "feeds/dept-re.ics",
    "name": "RE: all years",
    "desc": "RE events and assessments across all years, plus no-class days and term dates.",
-   "count": 43
+   "count": 44
   },
   {
    "file": "feeds/dept-languages.ics",
@@ -122,7 +122,7 @@
    "file": "feeds/dept-hpe.ics",
    "name": "HPE: all years",
    "desc": "HPE events and assessments across all years, plus no-class days and term dates.",
-   "count": 82
+   "count": 83
   },
   {
    "file": "feeds/dept-technologies.ics",
