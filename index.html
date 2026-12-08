@@ -26,8 +26,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--red)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-.hero{background:var(--redbg);color:#fff;padding:clamp(28px,4vw,52px) 0 clamp(70px,8vw,96px)}
-.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.04;margin:0 0 10px;font-weight:800;text-wrap:balance;max-width:16ch}
+.hero{background:var(--redbg);color:#fff;padding:clamp(24px,3vw,40px) 0 clamp(64px,7vw,84px)}
+.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.04;margin:0 0 8px;font-weight:800;text-wrap:balance;max-width:22ch}
 .hero p{margin:0;max-width:62ch;font-size:17px;opacity:.94}
 .pill{display:inline-flex;gap:8px;align-items:center;margin-top:16px;background:rgba(255,255,255,.14);border-radius:999px;padding:7px 14px;font-size:14px}
 .pill .dot{width:9px;height:9px;border-radius:50%;background:#7ee2a8;flex:none}
@@ -35,7 +35,7 @@ a{color:var(--red)}
 .how{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:center;margin-top:calc(-1 * clamp(52px,6vw,72px))}
 .step{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px 18px;animation:rise .75s cubic-bezier(.2,.8,.2,1) both}
 .step:nth-of-type(2){animation-delay:.12s}.step:nth-of-type(3){animation-delay:.24s}
-.step svg{display:block;width:100%;height:auto;max-height:150px}
+.step svg{display:block;width:100%;height:auto;max-height:104px}
 .step h3{margin:6px 0 2px;font-size:17px}.step p{margin:0;color:var(--mute);font-size:14.5px}
 .step .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:800;margin-right:6px}
 .arrow{color:var(--red);display:grid;place-items:center}
@@ -52,11 +52,11 @@ a{color:var(--red)}
 @keyframes drop{from{opacity:0;transform:translateY(-22px)}}
 @media(max-width:860px){.how{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:calc(-1 * clamp(40px,8vw,60px))}.arrow{transform:rotate(90deg);height:14px}.step svg{max-height:84px}.step{padding:12px 16px 14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.tabs{display:flex;gap:4px;margin:34px 0 0;border-bottom:2px solid var(--ink)}
+.tabs{display:flex;gap:4px;margin:24px 0 0;border-bottom:2px solid var(--ink)}
 .tab{appearance:none;border:0;background:transparent;font:inherit;font-weight:700;font-size:17px;padding:12px 18px;color:var(--mute);cursor:pointer;border-radius:10px 10px 0 0;min-height:48px}
 .tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .tab small{display:block;font-size:12.5px;font-weight:500;opacity:.8}
-section.view{padding:26px 0 40px}
+section.view{padding:20px 0 40px}
 h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0 0 6px}
 .lead{color:var(--mute);margin:0 0 20px;max-width:72ch}
 h3.grp{font-size:14px;color:var(--mute);margin:26px 0 10px;font-weight:700}
@@ -130,6 +130,22 @@ input[type=search]{width:100%;font:inherit;font-size:16px;padding:10px 12px;bord
 footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px;padding:22px 0 40px}
 footer p{max-width:80ch;margin:6px 0}
 [hidden]{display:none!important}
+.wiz{display:grid;gap:18px;max-width:880px}
+.wstep h3{font-size:19px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.wstep .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:15px;font-weight:800;flex:none}
+.wiz .chip{font-size:15.5px;padding:9px 16px;min-height:44px}
+.result{border:2px solid var(--red);border-radius:18px;padding:18px 20px;background:var(--card);display:grid;gap:10px}
+.result h4{margin:0;font-size:19px;line-height:1.25}
+.result ul{margin:0;padding-left:20px;color:var(--mute);font-size:15px}
+.result .acts .btn{font-size:16px;padding:12px 18px}
+.result.sub{border-width:1.5px;border-color:var(--rule)}
+details.more,details.changes{margin-top:22px;border:1.5px solid var(--rule);border-radius:14px;padding:12px 16px}
+details.more summary,details.changes summary{cursor:pointer;font-weight:700}
+details.changes{border-color:var(--c-exams);margin:22px 0 0;max-width:880px}
+.chg{display:grid;grid-template-columns:5.6em 9.6em minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.chg b{font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+.hint{background:var(--on);color:var(--red);border-radius:10px;padding:9px 12px;font-size:14.5px;margin:10px 0 0}
+@media(max-width:600px){.chg{grid-template-columns:4.8em minmax(0,1fr);gap:2px 10px}.chg>span{grid-column:2}}
 @media(max-width:600px){.tab{flex:1 1 0;padding:10px 8px;font-size:15.5px}.ev{grid-template-columns:7.2em minmax(0,1fr)}}
 </style>
 </head>
@@ -167,7 +183,7 @@ footer p{max-width:80ch;margin:6px 0}
         <g class="ch off"><rect x="94" y="100" width="92" height="26" rx="13"/><text x="140" y="117" text-anchor="middle">Careers</text></g>
       </svg>
       <h3><span class="num">2</span>Choose what you need</h3>
-      <p>Pick a ready-made calendar, or filter by year group, event type and department.</p>
+      <p>Pick your year groups, and your department if you like.</p>
     </div>
     <div class="arrow" aria-hidden="true"><svg width="26" height="18" viewBox="0 0 26 18"><path d="M1 9h21M15 2l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div class="step">
@@ -194,27 +210,44 @@ footer p{max-width:80ch;margin:6px 0}
   </div>
 
   <section class="view" id="v-sub" role="tabpanel" aria-labelledby="t-sub">
-    <h2>Ready-made calendars</h2>
-    <p class="lead">Subscribe once and the calendar sits beside your own in Outlook. These are rebuilt from the school calendars every Sunday, and Outlook picks up the changes on its own.</p>
-    <div id="feeds"></div>
-    <h3 class="grp">The school's own calendars (live from Google)</h3>
-    <p class="small" style="margin-top:-4px">These show every change as soon as it's made, including earlier years' events.</p>
-    <div class="rows" id="cals"></div>
+    <h2>Your school calendar in Outlook</h2>
+    <p class="lead">Choose your year groups, then add one calendar. It sits beside your own in Outlook, keeps itself up to date, and never shows the same event twice.</p>
+    <div class="wiz">
+      <div class="wstep">
+        <h3><span class="num">1</span>Which year groups do you teach?</h3>
+        <div class="chips" id="s-years" role="group" aria-label="Year groups"></div>
+      </div>
+      <div class="result" id="s-result" aria-live="polite"></div>
+      <div class="wstep">
+        <h3><span class="num">2</span>Optional: add your department</h3>
+        <p class="small" style="margin:-4px 0 10px">A second, separate calendar with department events and assessments for all years. It leaves out holidays and term dates, so they won’t double up.</p>
+        <div class="chips" id="s-dept" role="group" aria-label="Department"></div>
+      </div>
+      <div class="result sub" id="s-dept-result" hidden aria-live="polite"></div>
+    </div>
+    <details class="changes" id="changes" hidden><summary id="changes-sum"></summary><div id="changes-list"></div></details>
     <details class="help" open>
-      <summary>How to subscribe in Outlook (CEWA Microsoft 365)</summary>
+      <summary>How to add it (CEWA Outlook)</summary>
       <ol class="steps">
-        <li><strong>Quickest:</strong> press <em>Open in Outlook</em>, sign in if asked, check the name, then choose <em>Import</em>.</li>
-        <li><strong>By hand:</strong> press <em>Copy link</em>, open <a href="https://outlook.office.com/calendar" target="_blank" rel="noopener">outlook.office.com/calendar</a>, choose <em>Add calendar</em> → <em>Subscribe from web</em>, paste the link, name it and choose <em>Import</em>.</li>
-        <li><strong>Classic Outlook on Windows:</strong> Calendar → <em>Add calendar</em> → <em>From Internet</em> → paste the link → <em>Yes</em>.</li>
-        <li>A calendar added in Outlook on the web also appears in Outlook on your laptop and phone. Tick it on or off like any other.</li>
+        <li>Press <strong>Open in Outlook</strong>. Outlook on the web opens; sign in with your CEWA account if asked. Check the name and press <strong>Import</strong>.</li>
+        <li>If that doesn’t work: press <strong>Copy link</strong>, go to <a href="https://outlook.office.com/calendar" target="_blank" rel="noopener">outlook.office.com/calendar</a>, choose <em>Add calendar</em> → <em>Subscribe from web</em>, paste the link and press <em>Import</em>.</li>
+        <li><strong>Do this in Outlook on the web, on a computer</strong>, even if you normally use the Outlook app. The calendar then appears in the Outlook app on your laptop and phone by itself. (Classic Outlook’s own “From Internet” option can fail without showing an error.)</li>
+        <li><strong>Changed your mind?</strong> In Outlook, open the calendar’s menu (right-click or <em>…</em>) and choose <em>Remove</em>, then add the new one. Remove the old one first, or you will see events twice.</li>
       </ol>
-      <p class="small">Outlook checks subscribed calendars every few hours, so allow up to a day for changes to appear. Subscribed events can't be edited, as they belong to the school. Events are marked Free, so they won't block meeting bookings.</p>
+      <p class="small">Outlook refreshes subscribed calendars on its own schedule, so changes can take more than 24 hours to appear. School events are marked Free, so they won’t block meeting bookings, and they can’t be edited because they belong to the school.</p>
+    </details>
+    <details class="more">
+      <summary>More calendars</summary>
+      <div class="feeds" id="feeds" style="margin-top:14px"></div>
+      <h3 class="grp">The school’s own calendars (live from Google)</h3>
+      <p class="small" style="margin-top:-4px">These show changes as soon as they’re made, but include every year back to when each calendar started, and adding several of them will show some events twice.</p>
+      <div class="rows" id="cals"></div>
     </details>
   </section>
 
   <section class="view" id="v-build" role="tabpanel" aria-labelledby="t-build" hidden>
     <h2>Build your own</h2>
-    <p class="lead">Tick what you need and watch it fill the term grid. When it looks right, download the file and import it into Outlook. Downloads don't update themselves, so download again after the calendar changes.</p>
+    <p class="lead">For finer control: filter by event type and department, check the term grid, then download a file to import. Downloads don’t update themselves, so most staff are better off with the Subscribe tab.</p>
     <div class="build">
       <div class="panel" id="filters">
         <h4>Year groups</h4>
@@ -242,6 +275,7 @@ footer p{max-width:80ch;margin:6px 0}
             <button class="btn" id="download">Download for Outlook</button>
           </span>
         </div>
+        <p class="hint" id="build-hint" hidden>Showing whole-school events only. Pick your year groups on the left to add theirs.</p>
         <div id="grid-view">
           <div class="terms chips" id="term-tabs"></div>
           <div class="tgrid" id="tgrid"></div>
@@ -251,7 +285,7 @@ footer p{max-width:80ch;margin:6px 0}
         <details class="help">
           <summary>How to import the file into Outlook</summary>
           <ol class="steps">
-            <li>In Outlook on the web, choose <em>Add calendar</em> → <em>Create blank calendar</em> and name it “SHC 2027”. Keeping school events in their own calendar makes them easy to hide or replace.</li>
+            <li>In Outlook on the web, choose <em>Add calendar</em> → <em>Create blank calendar</em> and name it “SHC 2027”. <strong>Don’t import into your main calendar:</strong> the events would mix with your own and be very hard to remove.</li>
             <li>Choose <em>Add calendar</em> → <em>Upload from file</em>, pick the downloaded <strong>.ics</strong> file and select your “SHC 2027” calendar.</li>
             <li><strong>To update:</strong> delete the “SHC 2027” calendar, create it again and upload a fresh download. Outlook doesn't reliably replace events, so starting fresh avoids duplicates.</li>
           </ol>
@@ -288,7 +322,7 @@ const ft = d => { let h = d.getUTCHours(), m = d.getUTCMinutes(); const ap = h >
 const ORDER = ['noclass', 'term', 'assess', 'exams', 'faith', 'trips', 'sport', 'arts', 'comps', 'careers', 'pastoral', 'community', 'note', 'admin'];
 
 let META, DATA, TL = {}, EVENTS = [], WEEKS = [], TERMS = {};
-const DEF = { mode: 'sub', years: [], whole: true, ev: true, as: true, wk: false, types: ORDER.slice(), depts: [], keep: true, q: '', view: 'grid', term: 1, day: null };
+const DEF = { mode: 'sub', subYears: [], subDept: '', years: [], whole: true, ev: true, as: true, wk: false, types: ORDER.slice(), depts: [], keep: true, q: '', view: 'grid', term: 1, day: null };
 let st = JSON.parse(JSON.stringify(DEF));
 try { const s = JSON.parse(localStorage.getItem('shcCal') || 'null'); if (s) st = Object.assign(st, s, { day: null }); } catch (e) {}
 const save = () => { try { localStorage.setItem('shcCal', JSON.stringify(Object.assign({}, st, { day: null }))); } catch (e) {} };
@@ -305,26 +339,54 @@ function renderStatus() {
   const days = (Date.now() - updated) / 864e5;
   if (!META.ok) { pill.classList.add('stale'); txt.textContent = `Last check failed (${PERTH.format(checked)}). Showing data from ${PERTH.format(updated)}.`; }
   else if (days > 9) { pill.classList.add('stale'); txt.textContent = `Calendar data is ${Math.floor(days)} days old (last updated ${PERTH.format(updated)}). The school's own calendars below are still live.`; }
-  else txt.textContent = `Up to date: checked ${PERTH.format(checked)} · updates every Sunday`;
+  else txt.textContent = `Up to date: checked ${PERTH.format(checked)} · refreshed weekly`;
 }
 
 // ---------- subscribe ----------
 const outlook = (url, name) => `https://outlook.office.com/calendar/0/addfromweb?url=${encodeURIComponent(url)}&name=${encodeURIComponent(name)}`;
 const abs = f => new URL(f, location.href).href;
+const DEPTS = [['arts', 'Arts'], ['english', 'English'], ['maths', 'Maths'], ['science', 'Science'], ['humanities', 'Humanities'], ['re', 'RE'], ['languages', 'Languages'], ['hpe', 'HPE'], ['technologies', 'Technologies']];
+const feed = file => META.feeds.find(f => f.file === file);
+const yrLabel = ys => ys.length === 1 ? `Year ${ys[0]}` : `Years ${ys.slice(0, -1).join(', ')} & ${ys[ys.length - 1]}`;
+const actions = (url, name, primary = true) => `<div class="acts"><a class="btn${primary ? '' : ' ghost'}" href="${esc(outlook(url, name))}" target="_blank" rel="noopener">Open in Outlook</a><button type="button" class="btn ghost" data-copy="${esc(url)}">Copy link</button></div>`;
 function renderSub() {
-  const groups = [['Start here', f => /interruptions|no-classes/.test(f.file)], ['By year group', f => /year-/.test(f.file)],
-    ['By department', f => /dept-|all-assess/.test(f.file)], ['Extras', f => /week-labels/.test(f.file)]];
-  $('feeds').innerHTML = groups.map(([g, test]) => {
-    const fs = META.feeds.filter(test); if (!fs.length) return '';
-    return `<h3 class="grp">${esc(g)}</h3><div class="feeds">${fs.map(f => {
-      const url = abs(f.file), name = 'SHC ' + f.name;
-      return `<div class="feed${/interruptions/.test(f.file) ? ' star' : ''}"><h4>${esc(f.name)}</h4><p>${esc(f.desc)}</p><span class="n">${f.count} events in ${META.year}</span>
-      <div class="acts"><a class="btn" href="${esc(outlook(url, name))}" target="_blank" rel="noopener">Open in Outlook</a><button class="btn ghost" data-copy="${esc(url)}">Copy link</button></div></div>`;
-    }).join('')}</div>`;
-  }).join('');
-  $('cals').innerHTML = META.calendars.map(c => `<div class="lrow"><div><strong>${esc(c.name)}</strong><span>${META.counts[c.code] || 0} events in ${META.year}${c.kind === 'assess' ? ' so far' : ''}</span></div>
-    <div class="acts"><a class="btn ghost" href="${esc(outlook(c.url, 'SHC ' + c.name))}" target="_blank" rel="noopener">Open in Outlook</a><button class="btn ghost" data-copy="${esc(c.url)}">Copy link</button></div></div>`).join('');
+  const ys = (st.subYears || []).slice().sort((a, b) => a - b);
+  $('s-years').innerHTML = [7, 8, 9, 10, 11, 12].map(y => `<button type="button" class="chip yr" data-sy="${y}" aria-pressed="${ys.includes(y)}">Year ${y}</button>`).join('') +
+    `<button type="button" class="chip yr" data-sy="0" aria-pressed="${!ys.length}">None – whole-school only</button>`;
+  const f = feed(ys.length ? `feeds/mine/y${ys.join('-')}.ics` : 'feeds/interruptions.ics') || feed('feeds/interruptions.ics');
+  const name = ys.length ? `SHC ${yrLabel(ys)}` : 'SHC Whole school';
+  $('s-result').innerHTML = `<h4>${esc(name)}</h4>
+    <ul><li>No-class days, holidays and term dates</li><li>Whole-school Masses, assemblies and services</li>${ys.length ? `<li>${esc(ys.map(y => 'Year ' + y).join(', '))} events and assessments</li>` : ''}</ul>
+    <span class="small">${f.count} events in ${META.year}</span>${actions(abs(f.file), name)}`;
+  const d = st.subDept || '';
+  $('s-dept').innerHTML = DEPTS.map(([k, l]) => `<button type="button" class="chip" data-sd="${k}" aria-pressed="${d === k}">${l}</button>`).join('');
+  const df = d && feed(`feeds/add-${d}.ics`);
+  $('s-dept-result').hidden = !df;
+  if (df) { const dn = `SHC ${DEPTS.find(x => x[0] === d)[1]}`; $('s-dept-result').innerHTML = `<h4>${esc(dn)} (add-on)</h4><span class="small">${df.count} events in ${META.year}. Add this as well as your calendar above. An event that belongs to both your year group and your department may appear in both.</span>${actions(abs(df.file), dn, false)}`; }
+  const extras = ['feeds/no-classes.ics', 'feeds/all-assessments.ics', 'feeds/week-labels.ics'].map(feed).filter(Boolean);
+  $('feeds').innerHTML = extras.map(x => `<div class="feed"><h4>${esc(x.name)}</h4><p>${esc(x.desc)}</p><span class="n">${x.count} events in ${META.year}</span>${actions(abs(x.file), 'SHC ' + x.name, false)}</div>`).join('');
+  $('cals').innerHTML = META.calendars.map(c => `<div class="lrow"><div><strong>${esc(c.name)}</strong><span>${META.counts[c.code] || 0} events in ${META.year}${c.kind === 'assess' ? ' so far' : ''}</span></div>${actions(c.url, 'SHC ' + c.name, false)}</div>`).join('');
 }
+document.addEventListener('click', ev => {
+  const y = ev.target.closest('[data-sy]'), dd = ev.target.closest('[data-sd]');
+  if (y) { const v = +y.dataset.sy; st.subYears = v === 0 ? [] : ((st.subYears || []).includes(v) ? st.subYears.filter(x => x !== v) : [...(st.subYears || []), v]); save(); renderSub(); }
+  if (dd) { st.subDept = st.subDept === dd.dataset.sd ? '' : dd.dataset.sd; save(); renderSub(); }
+});
+function renderChanges() {
+  const H = window.CHANGES || []; if (!H.length) return;
+  const c = H[0], n = c.added.length + c.removed.length + c.moved.length;
+  const day = new Date(c.date);
+  const who = e => e.w ? 'Whole school' : (e.y && e.y.length ? 'Y' + e.y.join(', Y') : '');
+  const wn = (s, e, a) => when({ S: D(s), E: D(e), allday: a });
+  const row = (k, t, dtext, e) => `<div class="chg"><b>${k}</b><span class="d">${esc(dtext)}</span><span>${esc(t)}${who(e) ? ` <span class="tag">${esc(who(e))}</span>` : ''}</span></div>`;
+  $('changes-sum').textContent = `What changed in the latest update (${PERTH.format(day).split(',').slice(0, 2).join(',')}): ${n} change${n === 1 ? '' : 's'}`;
+  const rows = [...c.moved.map(m => row('Moved', m.t, `${wn(...m.from)} → ${wn(...m.to)}`, m)), ...c.added.map(e => row('Added', e.t, wn(e.s, e.e, e.allday), e)), ...c.removed.map(e => row('Removed', e.t, wn(e.s, e.e, e.allday), e))];
+  $('changes-list').innerHTML = rows.slice(0, 15).join('') + (rows.length > 15 ? `<p class="small">…and ${rows.length - 15} more. Use the Build your own tab to see the full calendar.</p>` : '') +
+    '<p class="small">Subscribed calendars pick these up by themselves. If you downloaded a file, download it again.</p>';
+  $('changes').hidden = false;
+}
+
+
 document.addEventListener('click', ev => { const b = ev.target.closest('[data-copy]'); if (b) copy(b.dataset.copy, 'Link copied – paste it into Outlook'); });
 
 // ---------- filtering ----------
@@ -414,6 +476,7 @@ function renderBuild() {
   const n = sel.filter(e => e.type !== 'week').length;
   $('count').innerHTML = `${n} event${n === 1 ? '' : 's'}<small>${st.wk ? `plus ${sel.length - n} week labels · ` : ''}${META.year} school year</small>`;
   $('download').disabled = !sel.length; $('copy-list').disabled = !sel.length;
+  $('build-hint').hidden = st.years.length > 0;
   const narrow = matchMedia('(max-width:700px)').matches;
   const view = narrow ? 'list' : st.view;
   $('vw-grid').setAttribute('aria-pressed', view === 'grid'); $('vw-list').setAttribute('aria-pressed', view === 'list'); $('vw-grid').disabled = narrow;
@@ -436,7 +499,7 @@ $('term-tabs').addEventListener('click', ev => { const b = ev.target.closest('.c
 $('tgrid').addEventListener('click', ev => { const b = ev.target.closest('.cell'); if (!b) return; st.day = st.day === b.dataset.day ? null : b.dataset.day; renderBuild(); });
 ['whole', 'ev', 'as', 'wk', 'keep'].forEach(k => $('f-' + k).addEventListener('change', ev => { st[k] = ev.target.checked; save(); renderBuild(); }));
 $('f-q').addEventListener('input', ev => { st.q = ev.target.value; save(); renderBuild(); });
-$('f-reset').addEventListener('click', () => { st = Object.assign(JSON.parse(JSON.stringify(DEF)), { mode: st.mode, view: st.view, term: st.term }); save(); renderBuild(); });
+$('f-reset').addEventListener('click', () => { st = Object.assign(JSON.parse(JSON.stringify(DEF)), { mode: st.mode, view: st.view, term: st.term, subYears: st.subYears, subDept: st.subDept }); save(); renderBuild(); });
 $('vw-grid').addEventListener('click', () => { st.view = 'grid'; save(); renderBuild(); });
 $('vw-list').addEventListener('click', () => { st.view = 'list'; save(); renderBuild(); });
 matchMedia('(max-width:700px)').addEventListener('change', () => DATA && renderBuild());
@@ -471,13 +534,16 @@ $('copy-list').addEventListener('click', () => copy(selected().sort((a, b) => a.
 (async () => {
   try {
     const [m, d] = await Promise.all(['data/meta.json', 'data/events.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u); return r.json(); })));
+    try { window.CHANGES = await fetch('data/changes.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []); } catch (e) { window.CHANGES = []; }
     META = m; DATA = d; TL = Object.fromEntries(d.types);
     EVENTS = d.events.map(e => Object.assign(e, { S: D(e.s), E: D(e.e) }));
     WEEKS = d.weeks.map(w => Object.assign(w, { S: D(w.s), E: D(w.e) }));
     WEEKS.forEach(w => { const T = TERMS[w.term] = TERMS[w.term] || { weeks: [] }; T.weeks.push(w); });
     Object.values(TERMS).forEach(T => { T.weeks.sort((a, b) => a.s.localeCompare(b.s)); T.start = T.weeks[0].s; T.end = iso(add(D(T.weeks[T.weeks.length - 1].s), 6)); });
-    if (!TERMS[st.term]) st.term = +Object.keys(TERMS)[0];
-    renderStatus(); renderSub(); renderBuild();
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Perth' }).format(new Date());
+    const cur = Object.keys(TERMS).find(t => today <= TERMS[t].end);
+    st.term = cur ? +cur : +Object.keys(TERMS)[0];
+    renderStatus(); renderSub(); renderChanges(); renderBuild();
   } catch (e) {
     $('status').classList.add('stale'); $('status-text').textContent = 'The calendar data could not be loaded. Try refreshing the page.';
     $('feeds').innerHTML = '<p class="notice">The calendar data didn\'t load. Check your connection and refresh. If you opened this file from your computer, open the website address instead.</p>';

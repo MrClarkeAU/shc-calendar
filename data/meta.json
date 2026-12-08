@@ -78,9 +78,15 @@
   },
   {
    "file": "feeds/dept-arts.ics",
-   "name": "Arts: Dance, Drama, Media, Music, Visual Art",
-   "desc": "Arts events and assessments across all years, plus no-class days and term dates.",
+   "name": "Arts (Dance, Drama, Media, Music, Visual Art): all years",
+   "desc": "Arts (Dance, Drama, Media, Music, Visual Art) events and assessments across all years, plus no-class days and term dates.",
    "count": 67
+  },
+  {
+   "file": "feeds/add-arts.ics",
+   "name": "Arts (Dance, Drama, Media, Music, Visual Art) add-on",
+   "desc": "Arts (Dance, Drama, Media, Music, Visual Art) events and assessments across all years. No holidays or term dates, so it won't double up with your main calendar.",
+   "count": 28
   },
   {
    "file": "feeds/dept-english.ics",
@@ -89,10 +95,22 @@
    "count": 48
   },
   {
+   "file": "feeds/add-english.ics",
+   "name": "English add-on",
+   "desc": "English events and assessments across all years. No holidays or term dates, so it won't double up with your main calendar.",
+   "count": 9
+  },
+  {
    "file": "feeds/dept-maths.ics",
    "name": "Maths: all years",
    "desc": "Maths events and assessments across all years, plus no-class days and term dates.",
    "count": 40
+  },
+  {
+   "file": "feeds/add-maths.ics",
+   "name": "Maths add-on",
+   "desc": "Maths events and assessments across all years. No holidays or term dates, so it won't double up with your main calendar.",
+   "count": 1
   },
   {
    "file": "feeds/dept-science.ics",
@@ -101,10 +119,22 @@
    "count": 57
   },
   {
+   "file": "feeds/add-science.ics",
+   "name": "Science add-on",
+   "desc": "Science events and assessments across all years. No holidays or term dates, so it won't double up with your main calendar.",
+   "count": 18
+  },
+  {
    "file": "feeds/dept-humanities.ics",
    "name": "Humanities: all years",
    "desc": "Humanities events and assessments across all years, plus no-class days and term dates.",
    "count": 39
+  },
+  {
+   "file": "feeds/add-humanities.ics",
+   "name": "Humanities add-on",
+   "desc": "Humanities events and assessments across all years. No holidays or term dates, so it won't double up with your main calendar.",
+   "count": 0
   },
   {
    "file": "feeds/dept-re.ics",
@@ -113,10 +143,22 @@
    "count": 44
   },
   {
+   "file": "feeds/add-re.ics",
+   "name": "RE add-on",
+   "desc": "RE events and assessments across all years. No holidays or term dates, so it won't double up with your main calendar.",
+   "count": 5
+  },
+  {
    "file": "feeds/dept-languages.ics",
    "name": "Languages: all years",
    "desc": "Languages events and assessments across all years, plus no-class days and term dates.",
    "count": 40
+  },
+  {
+   "file": "feeds/add-languages.ics",
+   "name": "Languages add-on",
+   "desc": "Languages events and assessments across all years. No holidays or term dates, so it won't double up with your main calendar.",
+   "count": 1
   },
   {
    "file": "feeds/dept-hpe.ics",
@@ -125,10 +167,400 @@
    "count": 83
   },
   {
+   "file": "feeds/add-hpe.ics",
+   "name": "HPE add-on",
+   "desc": "HPE events and assessments across all years. No holidays or term dates, so it won't double up with your main calendar.",
+   "count": 44
+  },
+  {
    "file": "feeds/dept-technologies.ics",
    "name": "Technologies: all years",
    "desc": "Technologies events and assessments across all years, plus no-class days and term dates.",
    "count": 45
+  },
+  {
+   "file": "feeds/add-technologies.ics",
+   "name": "Technologies add-on",
+   "desc": "Technologies events and assessments across all years. No holidays or term dates, so it won't double up with your main calendar.",
+   "count": 6
+  },
+  {
+   "file": "feeds/mine/y7.ics",
+   "name": "Year 7 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Year 7 events and assessments.",
+   "count": 80
+  },
+  {
+   "file": "feeds/mine/y8.ics",
+   "name": "Year 8 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Year 8 events and assessments.",
+   "count": 71
+  },
+  {
+   "file": "feeds/mine/y9.ics",
+   "name": "Year 9 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Year 9 events and assessments.",
+   "count": 73
+  },
+  {
+   "file": "feeds/mine/y10.ics",
+   "name": "Year 10 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Year 10 events and assessments.",
+   "count": 90
+  },
+  {
+   "file": "feeds/mine/y11.ics",
+   "name": "Year 11 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Year 11 events and assessments.",
+   "count": 91
+  },
+  {
+   "file": "feeds/mine/y12.ics",
+   "name": "Year 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Year 12 events and assessments.",
+   "count": 96
+  },
+  {
+   "file": "feeds/mine/y7-8.ics",
+   "name": "Years 7 & 8 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7 & 8 events and assessments.",
+   "count": 91
+  },
+  {
+   "file": "feeds/mine/y7-9.ics",
+   "name": "Years 7 & 9 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7 & 9 events and assessments.",
+   "count": 94
+  },
+  {
+   "file": "feeds/mine/y7-10.ics",
+   "name": "Years 7 & 10 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7 & 10 events and assessments.",
+   "count": 110
+  },
+  {
+   "file": "feeds/mine/y7-11.ics",
+   "name": "Years 7 & 11 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7 & 11 events and assessments.",
+   "count": 113
+  },
+  {
+   "file": "feeds/mine/y7-12.ics",
+   "name": "Years 7 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7 & 12 events and assessments.",
+   "count": 118
+  },
+  {
+   "file": "feeds/mine/y8-9.ics",
+   "name": "Years 8 & 9 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 8 & 9 events and assessments.",
+   "count": 83
+  },
+  {
+   "file": "feeds/mine/y8-10.ics",
+   "name": "Years 8 & 10 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 8 & 10 events and assessments.",
+   "count": 102
+  },
+  {
+   "file": "feeds/mine/y8-11.ics",
+   "name": "Years 8 & 11 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 8 & 11 events and assessments.",
+   "count": 104
+  },
+  {
+   "file": "feeds/mine/y8-12.ics",
+   "name": "Years 8 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 8 & 12 events and assessments.",
+   "count": 109
+  },
+  {
+   "file": "feeds/mine/y9-10.ics",
+   "name": "Years 9 & 10 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 9 & 10 events and assessments.",
+   "count": 101
+  },
+  {
+   "file": "feeds/mine/y9-11.ics",
+   "name": "Years 9 & 11 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 9 & 11 events and assessments.",
+   "count": 106
+  },
+  {
+   "file": "feeds/mine/y9-12.ics",
+   "name": "Years 9 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 9 & 12 events and assessments.",
+   "count": 111
+  },
+  {
+   "file": "feeds/mine/y10-11.ics",
+   "name": "Years 10 & 11 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 10 & 11 events and assessments.",
+   "count": 123
+  },
+  {
+   "file": "feeds/mine/y10-12.ics",
+   "name": "Years 10 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 10 & 12 events and assessments.",
+   "count": 128
+  },
+  {
+   "file": "feeds/mine/y11-12.ics",
+   "name": "Years 11 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 11 & 12 events and assessments.",
+   "count": 124
+  },
+  {
+   "file": "feeds/mine/y7-8-9.ics",
+   "name": "Years 7, 8 & 9 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 8 & 9 events and assessments.",
+   "count": 103
+  },
+  {
+   "file": "feeds/mine/y7-8-10.ics",
+   "name": "Years 7, 8 & 10 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 8 & 10 events and assessments.",
+   "count": 121
+  },
+  {
+   "file": "feeds/mine/y7-8-11.ics",
+   "name": "Years 7, 8 & 11 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 8 & 11 events and assessments.",
+   "count": 124
+  },
+  {
+   "file": "feeds/mine/y7-8-12.ics",
+   "name": "Years 7, 8 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 8 & 12 events and assessments.",
+   "count": 129
+  },
+  {
+   "file": "feeds/mine/y7-9-10.ics",
+   "name": "Years 7, 9 & 10 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 9 & 10 events and assessments.",
+   "count": 121
+  },
+  {
+   "file": "feeds/mine/y7-9-11.ics",
+   "name": "Years 7, 9 & 11 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 9 & 11 events and assessments.",
+   "count": 127
+  },
+  {
+   "file": "feeds/mine/y7-9-12.ics",
+   "name": "Years 7, 9 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 9 & 12 events and assessments.",
+   "count": 132
+  },
+  {
+   "file": "feeds/mine/y7-10-11.ics",
+   "name": "Years 7, 10 & 11 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 10 & 11 events and assessments.",
+   "count": 143
+  },
+  {
+   "file": "feeds/mine/y7-10-12.ics",
+   "name": "Years 7, 10 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 10 & 12 events and assessments.",
+   "count": 148
+  },
+  {
+   "file": "feeds/mine/y7-11-12.ics",
+   "name": "Years 7, 11 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 11 & 12 events and assessments.",
+   "count": 146
+  },
+  {
+   "file": "feeds/mine/y8-9-10.ics",
+   "name": "Years 8, 9 & 10 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 8, 9 & 10 events and assessments.",
+   "count": 111
+  },
+  {
+   "file": "feeds/mine/y8-9-11.ics",
+   "name": "Years 8, 9 & 11 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 8, 9 & 11 events and assessments.",
+   "count": 116
+  },
+  {
+   "file": "feeds/mine/y8-9-12.ics",
+   "name": "Years 8, 9 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 8, 9 & 12 events and assessments.",
+   "count": 121
+  },
+  {
+   "file": "feeds/mine/y8-10-11.ics",
+   "name": "Years 8, 10 & 11 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 8, 10 & 11 events and assessments.",
+   "count": 135
+  },
+  {
+   "file": "feeds/mine/y8-10-12.ics",
+   "name": "Years 8, 10 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 8, 10 & 12 events and assessments.",
+   "count": 140
+  },
+  {
+   "file": "feeds/mine/y8-11-12.ics",
+   "name": "Years 8, 11 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 8, 11 & 12 events and assessments.",
+   "count": 137
+  },
+  {
+   "file": "feeds/mine/y9-10-11.ics",
+   "name": "Years 9, 10 & 11 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 9, 10 & 11 events and assessments.",
+   "count": 134
+  },
+  {
+   "file": "feeds/mine/y9-10-12.ics",
+   "name": "Years 9, 10 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 9, 10 & 12 events and assessments.",
+   "count": 139
+  },
+  {
+   "file": "feeds/mine/y9-11-12.ics",
+   "name": "Years 9, 11 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 9, 11 & 12 events and assessments.",
+   "count": 139
+  },
+  {
+   "file": "feeds/mine/y10-11-12.ics",
+   "name": "Years 10, 11 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 10, 11 & 12 events and assessments.",
+   "count": 156
+  },
+  {
+   "file": "feeds/mine/y7-8-9-10.ics",
+   "name": "Years 7, 8, 9 & 10 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 8, 9 & 10 events and assessments.",
+   "count": 130
+  },
+  {
+   "file": "feeds/mine/y7-8-9-11.ics",
+   "name": "Years 7, 8, 9 & 11 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 8, 9 & 11 events and assessments.",
+   "count": 136
+  },
+  {
+   "file": "feeds/mine/y7-8-9-12.ics",
+   "name": "Years 7, 8, 9 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 8, 9 & 12 events and assessments.",
+   "count": 141
+  },
+  {
+   "file": "feeds/mine/y7-8-10-11.ics",
+   "name": "Years 7, 8, 10 & 11 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 8, 10 & 11 events and assessments.",
+   "count": 154
+  },
+  {
+   "file": "feeds/mine/y7-8-10-12.ics",
+   "name": "Years 7, 8, 10 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 8, 10 & 12 events and assessments.",
+   "count": 159
+  },
+  {
+   "file": "feeds/mine/y7-8-11-12.ics",
+   "name": "Years 7, 8, 11 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 8, 11 & 12 events and assessments.",
+   "count": 157
+  },
+  {
+   "file": "feeds/mine/y7-9-10-11.ics",
+   "name": "Years 7, 9, 10 & 11 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 9, 10 & 11 events and assessments.",
+   "count": 154
+  },
+  {
+   "file": "feeds/mine/y7-9-10-12.ics",
+   "name": "Years 7, 9, 10 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 9, 10 & 12 events and assessments.",
+   "count": 159
+  },
+  {
+   "file": "feeds/mine/y7-9-11-12.ics",
+   "name": "Years 7, 9, 11 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 9, 11 & 12 events and assessments.",
+   "count": 160
+  },
+  {
+   "file": "feeds/mine/y7-10-11-12.ics",
+   "name": "Years 7, 10, 11 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 10, 11 & 12 events and assessments.",
+   "count": 176
+  },
+  {
+   "file": "feeds/mine/y8-9-10-11.ics",
+   "name": "Years 8, 9, 10 & 11 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 8, 9, 10 & 11 events and assessments.",
+   "count": 144
+  },
+  {
+   "file": "feeds/mine/y8-9-10-12.ics",
+   "name": "Years 8, 9, 10 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 8, 9, 10 & 12 events and assessments.",
+   "count": 149
+  },
+  {
+   "file": "feeds/mine/y8-9-11-12.ics",
+   "name": "Years 8, 9, 11 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 8, 9, 11 & 12 events and assessments.",
+   "count": 149
+  },
+  {
+   "file": "feeds/mine/y8-10-11-12.ics",
+   "name": "Years 8, 10, 11 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 8, 10, 11 & 12 events and assessments.",
+   "count": 168
+  },
+  {
+   "file": "feeds/mine/y9-10-11-12.ics",
+   "name": "Years 9, 10, 11 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 9, 10, 11 & 12 events and assessments.",
+   "count": 167
+  },
+  {
+   "file": "feeds/mine/y7-8-9-10-11.ics",
+   "name": "Years 7, 8, 9, 10 & 11 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 8, 9, 10 & 11 events and assessments.",
+   "count": 163
+  },
+  {
+   "file": "feeds/mine/y7-8-9-10-12.ics",
+   "name": "Years 7, 8, 9, 10 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 8, 9, 10 & 12 events and assessments.",
+   "count": 168
+  },
+  {
+   "file": "feeds/mine/y7-8-9-11-12.ics",
+   "name": "Years 7, 8, 9, 11 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 8, 9, 11 & 12 events and assessments.",
+   "count": 169
+  },
+  {
+   "file": "feeds/mine/y7-8-10-11-12.ics",
+   "name": "Years 7, 8, 10, 11 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 8, 10, 11 & 12 events and assessments.",
+   "count": 187
+  },
+  {
+   "file": "feeds/mine/y7-9-10-11-12.ics",
+   "name": "Years 7, 9, 10, 11 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 9, 10, 11 & 12 events and assessments.",
+   "count": 187
+  },
+  {
+   "file": "feeds/mine/y8-9-10-11-12.ics",
+   "name": "Years 8, 9, 10, 11 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 8, 9, 10, 11 & 12 events and assessments.",
+   "count": 177
+  },
+  {
+   "file": "feeds/mine/y7-8-9-10-11-12.ics",
+   "name": "Years 7, 8, 9, 10, 11 & 12 + whole-school interruptions",
+   "desc": "Whole-school interruptions plus Years 7, 8, 9, 10, 11 & 12 events and assessments.",
+   "count": 196
   },
   {
    "file": "feeds/week-labels.ics",

@@ -13,6 +13,7 @@ Use --from-dir DIR to read saved .ics files (named CODE.ics) instead of fetching
 import argparse
 import datetime as dt
 import hashlib
+import itertools
 import json
 import os
 import re
@@ -256,14 +257,17 @@ def fold(line):
     out.append(line)
     return "\r\n".join(out)
 
-def to_ics(name, events, generated):
-    now = generated.strftime("%Y%m%dT%H%M%SZ")
+STAMP = "20261125T000000Z"  # fixed, so feed files only change when events change
+
+def to_ics(name, events, generated, weekof=None):
+    now = STAMP
     L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mr Clarke//SHC staff calendar//EN", "CALSCALE:GREGORIAN",
          "METHOD:PUBLISH", f"X-WR-CALNAME:{ics_escape(name)}", "X-WR-TIMEZONE:Australia/Perth",
          "REFRESH-INTERVAL;VALUE=DURATION:P1D", "X-PUBLISHED-TTL:P1D"]
     for ev in events:
         cals = ", ".join(CALS[c][0] for c in ev["c"])
-        desc = "\n".join(([ev["x"], ""] if ev["x"] else []) + [f"Calendar: {cals}", f"Type: {TL.get(ev['type'], 'Week label')}"]
+        wk = weekof(ev["s"][:10]) if weekof and ev["type"] != "week" else ""
+        desc = "\n".join(([ev["x"], ""] if ev["x"] else []) + ([f"When: {wk}"] if wk else []) + [f"Calendar: {cals}", f"Type: {TL.get(ev['type'], 'Week label')}"]
                          + ([f"Department: {', '.join(ev['d'])}"] if ev["d"] else []))
         L += ["BEGIN:VEVENT", f"UID:{ev['id']}@shc-calendar", f"DTSTAMP:{now}"]
         if ev["allday"]:
@@ -279,22 +283,68 @@ def to_ics(name, events, generated):
     return "\r\n".join(fold(l) for l in L) + "\r\n"
 
 def presets(events, weeks):
+    """Ready-made feeds. 'mine/' feeds combine whole-school interruptions with chosen year groups,
+    so staff need one subscription and never see the same event twice. Department add-ons hold
+    only department events (no holidays or term dates), so they can sit alongside."""
     base = lambda e: e["type"] in ("noclass", "term") and "AS" in e["c"]
-    for_year = lambda y: (lambda e: base(e) or y in e["y"])
-    dept = lambda names: (lambda e: base(e) or bool(set(e["d"]) & names))
+    interrupt = lambda e: base(e) or (e["type"] == "faith" and e["w"])
     P = [
-        ("interruptions", "Whole-school interruptions", "No-class days, term dates, and whole-school Masses, assemblies and services.",
-         lambda e: base(e) or (e["type"] == "faith" and e["w"])),
+        ("interruptions", "Whole-school interruptions", "No-class days, term dates, and whole-school Masses, assemblies and services.", interrupt),
         ("no-classes", "No-class days and term dates", "Public holidays, pupil free days, Learning Conference days, holidays, and term start and end.", base),
     ]
-    P += [(f"year-{y}", f"Year {y}: everything", f"Year {y} events and assessments, plus no-class days and term dates.", for_year(y)) for y in range(7, 13)]
+    # older single-year and department feeds: kept (unlisted) so existing subscriptions keep working
+    P += [(f"year-{y}", f"Year {y}: everything", f"Year {y} events and assessments, plus no-class days and term dates.", (lambda y: lambda e: base(e) or y in e["y"])(y)) for y in range(7, 13)]
     P += [("all-assessments", "All assessments, Years 7–12", "Every assessment from the six year-group assessment calendars.", lambda e: e["type"] == "assess")]
-    P += [("dept-arts", "Arts: Dance, Drama, Media, Music, Visual Art", "Arts events and assessments across all years, plus no-class days and term dates.", dept(ARTS))]
-    for d in ("English", "Maths", "Science", "Humanities", "RE", "Languages", "HPE", "Technologies"):
-        P.append((f"dept-{d.lower()}", f"{d}: all years", f"{d} events and assessments across all years, plus no-class days and term dates.", dept({d})))
+    depts = [("arts", "Arts (Dance, Drama, Media, Music, Visual Art)", ARTS)] + [(d.lower(), d, {d}) for d in ("English", "Maths", "Science", "Humanities", "RE", "Languages", "HPE", "Technologies")]
+    for slug, name, names in depts:
+        P.append((f"dept-{slug}", f"{name}: all years", f"{name} events and assessments across all years, plus no-class days and term dates.", (lambda n: lambda e: base(e) or bool(set(e["d"]) & n))(names)))
+        P.append((f"add-{slug}", f"{name} add-on", f"{name} events and assessments across all years. No holidays or term dates, so it won't double up with your main calendar.", (lambda n: lambda e: bool(set(e["d"]) & n) and not interrupt(e))(names)))
+    for r in range(1, 7):
+        for combo in itertools.combinations(range(7, 13), r):
+            key = "y" + "-".join(map(str, combo))
+            label = "Year " + combo[0].__str__() if r == 1 else "Years " + ", ".join(map(str, combo[:-1])) + " & " + str(combo[-1])
+            P.append((f"mine/{key}", f"{label} + whole-school interruptions", f"Whole-school interruptions plus {label} events and assessments.",
+                      (lambda c: lambda e: interrupt(e) or bool(set(e["y"]) & set(c)))(combo)))
     out = [(slug, name, desc, [e for e in events if f(e)]) for slug, name, desc, f in P]
     out.append(("week-labels", "School week labels", "“Week 3, Term 2” across the top of each school week (Monday to Friday).", weeks))
     return out
+
+def write_feeds(events, weeks, now):
+    def weekof(day):
+        d = dt.date.fromisoformat(day)
+        for w in weeks:
+            mon = dt.date.fromisoformat(w["s"])
+            if mon - dt.timedelta(days=1) <= d < mon + dt.timedelta(days=6):
+                return w["t"]
+        return "School holidays"
+    os.makedirs(os.path.join(ROOT, "feeds", "mine"), exist_ok=True)
+    feeds = []
+    for slug, name, desc, evs in presets(events, weeks):
+        open(os.path.join(ROOT, "feeds", f"{slug}.ics"), "w", newline="").write(to_ics(f"SHC {name}", evs, now, weekof))
+        feeds.append({"file": f"feeds/{slug}.ics", "name": name, "desc": desc, "count": len(evs)})
+    return feeds
+
+def rebuild_feeds(meta_path, meta):
+    d = json.load(open(os.path.join(ROOT, "data", "events.json")))
+    meta["feeds"] = write_feeds(d["events"], d["weeks"], dt.datetime.now(dt.timezone.utc))
+    json.dump(meta, open(meta_path, "w"), indent=1, ensure_ascii=False)
+    ch = os.path.join(ROOT, "data", "changes.json")
+    if not os.path.exists(ch): json.dump([], open(ch, "w"))
+    print(f"Rebuilt {len(meta['feeds'])} feeds from data/events.json")
+    return 0
+
+def diff_events(old, new):
+    """What changed since the last update: added, removed and moved events (matched on title and calendar)."""
+    o = {e["id"]: e for e in old}; n = {e["id"]: e for e in new}
+    added = [n[i] for i in n if i not in o]; removed = [o[i] for i in o if i not in n]
+    moved = []
+    for a in list(added):
+        m = next((r for r in removed if r["t"].lower() == a["t"].lower() and r["c"][0] == a["c"][0]), None)
+        if m:
+            moved.append({"t": a["t"], "from": [m["s"], m["e"], m["allday"]], "to": [a["s"], a["e"], a["allday"]], "y": a["y"], "w": a["w"], "type": a["type"]})
+            added.remove(a); removed.remove(m)
+    slim = lambda e: {"t": e["t"], "s": e["s"], "e": e["e"], "allday": e["allday"], "y": e["y"], "w": e["w"], "type": e["type"]}
+    return {"added": [slim(e) for e in added], "removed": [slim(e) for e in removed], "moved": moved}
 
 # ---------------------------------------------------------------- main
 def fetch(code, tries=3):
@@ -311,11 +361,14 @@ def fetch(code, tries=3):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--from-dir", help="read CODE.ics files from this folder instead of fetching")
+    ap.add_argument("--rebuild-feeds", action="store_true", help="rebuild feeds and meta from the existing data/events.json, without fetching")
     a = ap.parse_args()
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     meta_path = os.path.join(ROOT, "data", "meta.json")
     old = json.load(open(meta_path)) if os.path.exists(meta_path) else {}
 
+    if a.rebuild_feeds:
+        return rebuild_feeds(meta_path, old)
     texts, errors = {}, []
     for code in CALS:
         try:
@@ -362,14 +415,17 @@ def main():
     weeks.sort(key=lambda w: w["s"])
 
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
-    os.makedirs(os.path.join(ROOT, "feeds"), exist_ok=True)
-    json.dump({"year": YEAR, "types": TYPES, "depts": [k for k, _ in DEPTS], "events": events, "weeks": weeks},
-              open(os.path.join(ROOT, "data", "events.json"), "w"), ensure_ascii=False, separators=(",", ":"))
-
-    feeds = []
-    for slug, name, desc, evs in presets(events, weeks):
-        open(os.path.join(ROOT, "feeds", f"{slug}.ics"), "w", newline="").write(to_ics(f"SHC {name}", evs, now))
-        feeds.append({"file": f"feeds/{slug}.ics", "name": name, "desc": desc, "count": len(evs)})
+    os.makedirs(os.path.join(ROOT, "feeds", "mine"), exist_ok=True)
+    # changes since the last update
+    ev_path = os.path.join(ROOT, "data", "events.json"); ch_path = os.path.join(ROOT, "data", "changes.json")
+    prev = json.load(open(ev_path))["events"] if os.path.exists(ev_path) else None
+    history = json.load(open(ch_path)) if os.path.exists(ch_path) else []
+    if prev is not None:
+        ch = diff_events(prev, events)
+        if ch["added"] or ch["removed"] or ch["moved"]:
+            history = ([{"date": now.isoformat(), **ch}] + history)[:10]
+    json.dump(history, open(ch_path, "w"), ensure_ascii=False, separators=(",", ":"))
+    feeds = write_feeds(events, weeks, now)
 
     counts = {c: sum(1 for e in events if c in e["c"]) for c in CALS}
     counts["SW"] = len(weeks)

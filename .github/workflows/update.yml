@@ -2,7 +2,7 @@ name: Weekly calendar update
 
 on:
   schedule:
-    - cron: "0 10 * * 0"   # Sundays 10:00 UTC = 6pm Perth
+    - cron: "17 9 * * 0"   # Sundays 09:17 UTC = 5.17pm Perth (off the hour, so GitHub runs it on time)
   workflow_dispatch:        # "Run workflow" button for an update on demand
 
 permissions:

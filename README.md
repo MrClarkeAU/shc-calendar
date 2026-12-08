@@ -6,7 +6,7 @@ This site lets Sacred Heart College staff put school events and assessments into
 
 ## How it updates
 
-Every **Sunday at 6pm Perth time**, a GitHub Action (`.github/workflows/update.yml`) does the following:
+Every **Sunday evening (about 5.15pm Perth time)**, a GitHub Action (`.github/workflows/update.yml`) does the following:
 
 1. Fetches the College's 14 public Google calendars (All School, School Weeks, and Events and Assessments for Years 7–12).
 2. Sorts every event by type, department and year group. Types and departments come from the event's title; year groups come from the calendar it belongs to.
@@ -21,14 +21,15 @@ If Google can't be reached, the last good data stays in place, and the page show
 
 | Feed | What's in it |
 |---|---|
-| `feeds/interruptions.ics` | No-class days, term dates, whole-school Masses, assemblies and services |
-| `feeds/no-classes.ics` | Public holidays, pupil free days, holidays, term start and end |
-| `feeds/year-7.ics` … `year-12.ics` | That year's events and assessments, plus no-class days |
-| `feeds/all-assessments.ics` | Every assessment, Years 7–12 |
-| `feeds/dept-*.ics` | Arts, English, Maths, Science, Humanities, RE, Languages, HPE, Technologies |
-| `feeds/week-labels.ics` | "Week 3, Term 2" labels, Monday to Friday |
+| `feeds/mine/y7-8.ics` (etc.) | The main calendar staff subscribe to: whole-school interruptions plus the year groups chosen. One file for every combination of Years 7–12 (63), so a teacher needs one subscription and never sees an event twice |
+| `feeds/interruptions.ics` | No-class days, term dates, whole-school Masses, assemblies and services (the "none – whole-school only" choice) |
+| `feeds/add-*.ics` | Department add-ons: department events and assessments only, with no holidays or term dates, so they sit alongside the main calendar without doubling up |
+| `feeds/no-classes.ics`, `all-assessments.ics`, `week-labels.ics` | Extras under "More calendars" |
+| `feeds/year-*.ics`, `dept-*.ics` | Older feeds, still updated so early subscriptions keep working, but no longer shown on the site |
 
-Outlook re-checks subscribed feeds every few hours. The weekly rebuild is the real limit on how fresh they are.
+Each update also writes `data/changes.json` (what was added, moved or removed since the previous update), shown on the site under "What changed in the latest update".
+
+Feed files use a fixed timestamp, so they only change in Git when the events change.
 
 ## Annual jobs
 
@@ -39,6 +40,7 @@ Outlook re-checks subscribed feeds every few hours. The weekly rebuild is the re
 ## Run it locally
 
 ```bash
-python3 scripts/build.py          # fetch and rebuild (standard library only)
+python3 scripts/build.py                  # fetch and rebuild (standard library only)
+python3 scripts/build.py --rebuild-feeds  # rebuild the feeds from data/events.json without fetching
 python3 -m http.server 8000       # then open http://localhost:8000
 ```

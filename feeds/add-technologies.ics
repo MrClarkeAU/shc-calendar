@@ -1,0 +1,83 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mr Clarke//SHC staff calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:SHC Technologies add-on
+X-WR-TIMEZONE:Australia/Perth
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:shc-f45dbdd2ab0e@shc-calendar
+DTSTAMP:20261125T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270121
+SUMMARY:SHC: Yr7 IT Orientation Days (3 sessions per day)
+DESCRIPTION:When: School holidays\nCalendar: Y07 Events\nType: Wellbeing &
+  health\nDepartment: Technologies
+CATEGORIES:SHC,Wellbeing & health
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+END:VEVENT
+BEGIN:VEVENT
+UID:shc-b59a3052458e@shc-calendar
+DTSTAMP:20261125T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:SHC: Yr7 IT Orientation Catch Up Session (1pm to 3pm)
+DESCRIPTION:When: Week 1\, Term 1\nCalendar: Y07 Events\nType: Wellbeing &
+  health\nDepartment: Technologies
+CATEGORIES:SHC,Wellbeing & health
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+END:VEVENT
+BEGIN:VEVENT
+UID:shc-68fa04e7cfd7@shc-calendar
+DTSTAMP:20261125T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:SHC: Yr8 Theme: Technology
+DESCRIPTION:When: Week 3\, Term 1\nCalendar: Y08 Events\nType: Wellbeing &
+  health\nDepartment: Technologies
+CATEGORIES:SHC,Wellbeing & health
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+END:VEVENT
+BEGIN:VEVENT
+UID:shc-492d40781b9d@shc-calendar
+DTSTAMP:20261125T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:SHC: Yrs 8 Parent Information Evening including Paul Litherland. F
+ ocus: Technology
+DESCRIPTION:When: Week 3\, Term 1\nCalendar: Y08 Events\nType: Wellbeing &
+  health\nDepartment: Technologies
+CATEGORIES:SHC,Wellbeing & health
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+END:VEVENT
+BEGIN:VEVENT
+UID:shc-bccf6e6ab74b@shc-calendar
+DTSTAMP:20261125T000000Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270513
+SUMMARY:SHC: Science and Engineering Challenge
+DESCRIPTION:When: Week 3\, Term 2\nCalendar: Y10 Events\nType: Academic & 
+ competitions\nDepartment: Science\, Technologies
+CATEGORIES:SHC,Academic & competitions
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+END:VEVENT
+BEGIN:VEVENT
+UID:shc-217665175d06@shc-calendar
+DTSTAMP:20261125T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:SHC: iCAS - Digital Technologies
+DESCRIPTION:When: Week 3\, Term 3\nCalendar: All School\nType: Academic & 
+ competitions\nDepartment: Technologies
+CATEGORIES:SHC,Academic & competitions
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+END:VEVENT
+END:VCALENDAR
